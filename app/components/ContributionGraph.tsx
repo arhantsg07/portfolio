@@ -18,13 +18,15 @@ export default function ContributionGraph() {
 
   useEffect(() => {
     fetch("/api/github-contributions")
-      .then((response) => response.json())
+      .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        setContrib(data);
+        setContrib({
+          total: typeof data?.total === "number" ? data.total : 0,
+          cells: Array.isArray(data?.cells) ? data.cells : [],
+        });
         setLoading(false);
       })
-      .catch((error) => {
-        console.error("Failed to fetch contributions:", error);
+      .catch(() => {
         setLoading(false);
       });
   }, []);

@@ -34,7 +34,8 @@ const Introduction: React.FC = () => {
 
                 <div className="px-6 pb-8 pt-16 md:px-10">
                     <div className="flex flex-wrap items-center gap-3">
-                        <span className="zen-chip">AI / Web Developer</span>
+                        <span className="zen-chip">AI / ML</span>
+                        <span className="zen-chip">Backend Developer</span>
                         <span className="zen-chip">SIH 2024 Finalist</span>
                     </div>
 
