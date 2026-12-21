@@ -7,14 +7,19 @@ const ServerTime = () => {
   const [timezone, setTimezone] = useState<string>('');
 
   useEffect(() => {
-    setTime(new Date());
-    setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const initTimeout = setTimeout(() => {
+      setTime(new Date());
+      setTimezone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    }, 0);
 
     const interval = setInterval(() => {
       setTime(new Date());
     }, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initTimeout);
+      clearInterval(interval);
+    };
   }, []);
 
   if (!time) return null;
